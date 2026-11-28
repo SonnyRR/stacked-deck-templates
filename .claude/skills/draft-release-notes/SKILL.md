@@ -1,6 +1,9 @@
 ---
 name: draft-release-notes
-description: Drafts release notes from git history for release changelogs. Use when you have to compose a changelog for a new version of this template package.
+description: >
+  Drafts release notes from git history for release changelogs.
+  Use when you have to compose a changelog for a new version of
+  this template package.
 license: MIT
 compatibility: opencode, claude code, copilot
 metadata:
