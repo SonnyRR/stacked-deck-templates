@@ -17,7 +17,7 @@
     <PackageReference Include="EFCore.NamingConventions" Version="[10.0.1, 11.0.0)" />
     <!--#endif-->
     <!--#if (UseSqliteProvider)-->
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="[10.0.15, 11.0.0)" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="[10.0.16, 11.0.0)" />
     <!--#endif-->
     <!--#if (UseAuditNet)-->
     <PackageReference Include="Audit.EntityFramework.Core" Version="33.0.0" />
