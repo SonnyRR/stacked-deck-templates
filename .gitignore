@@ -406,4 +406,4 @@ FodyWeavers.xsd
 *.sln.iml
 
 # Ignore the .nuke/temp folder
-.nuke/temp/
+.fallout/temp/

@@ -1,3 +1,6 @@
 <Solution>
   <Project Path="StackedDeck.Project.Templates.csproj" />
+  <Project Path="build/StackedDeck.Project.Templates.Build.csproj">
+    <Build Project="false" />
+  </Project>
 </Solution>
