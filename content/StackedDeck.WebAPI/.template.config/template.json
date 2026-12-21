@@ -257,8 +257,8 @@
           "condition": "!UseAzureCloudProvider",
           "exclude": [
             "src/StackedDeck.WebAPI.Template.API/Extensions/AzureAppConfigurationExtensions.cs",
-            "test/StackedDeck.WebAPI.Template.Integration.Tests/Fixtures/AzureAppConfigurationFixture.cs",
-            "test/StackedDeck.WebAPI.Template.Integration.Tests/Configuration/*"
+            "tests/StackedDeck.WebAPI.Template.Integration.Tests/Fixtures/AzureAppConfigurationFixture.cs",
+            "tests/StackedDeck.WebAPI.Template.Integration.Tests/Configuration/*"
           ]
         },
         {
@@ -271,7 +271,7 @@
             "src/StackedDeck.WebAPI.Template.API/Controllers/**/*",
             "src/StackedDeck.WebAPI.Template.API/Endpoints/**/*",
             "src/StackedDeck.WebAPI.Template.API/Attributes/**/*",
-            "test/StackedDeck.WebAPI.Template.Integration.Tests/Controllers/**/*"
+            "tests/StackedDeck.WebAPI.Template.Integration.Tests/Controllers/**/*"
           ]
         },
         {
@@ -279,13 +279,13 @@
           "exclude": [
             "src/StackedDeck.WebAPI.Template.API/Controllers/**/*",
             "src/StackedDeck.WebAPI.Template.API/Attributes/**/*",
-            "test/StackedDeck.WebAPI.Template.Integration.Tests/Controllers/**/*"
+            "tests/StackedDeck.WebAPI.Template.Integration.Tests/Controllers/**/*"
           ]
         },
         {
           "condition": "UseControllers",
           "exclude": [
-            "test/StackedDeck.WebAPI.Template.Integration.Tests/Endpoints/**/*",
+            "tests/StackedDeck.WebAPI.Template.Integration.Tests/Endpoints/**/*",
             "src/StackedDeck.WebAPI.Template.API/Endpoints/**/*"
           ]
         },
@@ -293,9 +293,9 @@
           "condition": "UsePrometheusScrape",
           "exclude": [
             "src/StackedDeck.WebAPI.Template.API/Configuration/OpenTelemetryOptions.cs",
-            "test/StackedDeck.WebAPI.Template.Integration.Tests/Telemetry/TracingTests.cs",
-            "test/StackedDeck.WebAPI.Template.Integration.Tests/Utils/AsyncPolling.cs",
-            "test/StackedDeck.WebAPI.Template.Integration.Tests/Utils/ConcurrentItemCollection.cs"
+            "tests/StackedDeck.WebAPI.Template.Integration.Tests/Telemetry/TracingTests.cs",
+            "tests/StackedDeck.WebAPI.Template.Integration.Tests/Utils/AsyncPolling.cs",
+            "tests/StackedDeck.WebAPI.Template.Integration.Tests/Utils/ConcurrentItemCollection.cs"
           ]
         },
         {

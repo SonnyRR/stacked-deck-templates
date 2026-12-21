@@ -6,7 +6,7 @@ Follow them closely & respect them.
 ## General
 
 - Main source code is located under `./src/`.
-- Test assemblies should be maintained under the `./test/`.
+- Test assemblies should be maintained under the `./tests/`.
 - All build system infrastructure is located in `./build/`.
 - All configurations must be done via `appsettings.{ENV}.json`
 - Ensure that `ASPNETCORE_ENVIRONMENT` env. variable is set to `Local`

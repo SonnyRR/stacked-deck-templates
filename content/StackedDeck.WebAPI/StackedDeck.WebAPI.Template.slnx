@@ -5,8 +5,8 @@
     <File Path="Directory.Packages.props" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="test/StackedDeck.WebAPI.Template.Integration.Tests/StackedDeck.WebAPI.Template.Integration.Tests.csproj" />
-    <Project Path="test/StackedDeck.WebAPI.Template.Unit.Tests/StackedDeck.WebAPI.Template.Unit.Tests.csproj" />
+    <Project Path="tests/StackedDeck.WebAPI.Template.Integration.Tests/StackedDeck.WebAPI.Template.Integration.Tests.csproj" />
+    <Project Path="tests/StackedDeck.WebAPI.Template.Unit.Tests/StackedDeck.WebAPI.Template.Unit.Tests.csproj" />
   </Folder>
   <Project Path="build/StackedDeck.WebAPI.Template.Build.csproj">
     <Build Project="false" />
