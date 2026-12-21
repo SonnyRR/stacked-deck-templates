@@ -35,3 +35,8 @@ updates:
       interval: "daily"
     registries:
       - nuget-org
+
+  - package-ecosystem: "github-actions"
+    directory: "/content/StackedDeck.WebAPI/.github/workflows"
+    schedule:
+      interval: "daily"
