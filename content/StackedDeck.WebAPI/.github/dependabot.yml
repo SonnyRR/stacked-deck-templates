@@ -9,3 +9,8 @@ updates:
     directory: "/src/StackedDeck.WebAPI.Template.API"
     schedule:
       interval: "daily"
+
+  - package-ecosystem: "docker-compose"
+    directory: "/infra/local"
+    schedule:
+      interval: "daily"

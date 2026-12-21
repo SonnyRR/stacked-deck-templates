@@ -17,6 +17,11 @@ updates:
     schedule:
       interval: "daily"
 
+  - package-ecosystem: "docker-compose"
+    directory: "/content/StackedDeck.WebAPI/infra/local"
+    schedule:
+      interval: "daily"
+
   - package-ecosystem: "nuget"
     directory: "/content/StackedDeck.Persistence"
     schedule:

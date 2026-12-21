@@ -9,7 +9,7 @@
 # customize them (Docker Compose auto-loads `.env` from this directory).
 services:
   lgtm:
-    image: grafana/otel-lgtm:${SD_LGTM_IMAGE_TAG:-0.43.0}
+    image: grafana/otel-lgtm:0.43.0
     container_name: ${SD_LGTM_CONTAINER_NAME:-stackeddeck-lgtm}
     ports:
       - "${SD_LGTM_GRAFANA_PORT:-3000}:3000" # Grafana UI
@@ -27,7 +27,7 @@ services:
       #if(UsePrometheusScrape)
       # Custom Prometheus configuration that scrapes the API's `/metrics` endpoint.
       # ⚠️ Mounting this file overrides the image's default Prometheus config —
-      # keep it in sync when bumping `SD_LGTM_IMAGE_TAG`.
+      # keep it in sync when bumping the `grafana/otel-lgtm` image version above.
       - ./prometheus.yml:/otel-lgtm/prometheus.yaml:ro
       #endif
     networks:

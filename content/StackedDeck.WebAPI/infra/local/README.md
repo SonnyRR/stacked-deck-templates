@@ -60,11 +60,11 @@ Your application should expose metrics at the `/metrics` endpoint
 ## 🔧 Customization
 
 - Change ports or Grafana credentials in `.env` (see `.env.example` for the available variables)
-- Adjust the image version via `SD_LGTM_IMAGE_TAG` in `.env`
+- The `grafana/otel-lgtm` image version is pinned in `docker-compose.yml`
 - Tweak scrape targets/intervals in `prometheus.yml`
   > [!NOTE]
   > `prometheus.yml` overrides the image's default Prometheus configuration — when bumping
-  > `SD_LGTM_IMAGE_TAG`, re-sync the non-scrape sections with the
+  > the image version, re-sync the non-scrape sections with the
   > [upstream default](https://github.com/grafana/docker-otel-lgtm/blob/main/docker/prometheus.yaml)
 
 ## 🐛 Troubleshooting
@@ -126,7 +126,7 @@ configuration required.
 ## 🔧 Customization
 
 - Change ports or Grafana credentials in `.env` (see `.env.example` for the available variables)
-- Adjust the image version via `SD_LGTM_IMAGE_TAG` in `.env`
+- The `grafana/otel-lgtm` image version is pinned in `docker-compose.yml`
 - Add custom Grafana dashboards by mounting provisioning files (see the
   [`otel-lgtm` docs](https://github.com/grafana/docker-otel-lgtm#add-custom-dashboards))
 
