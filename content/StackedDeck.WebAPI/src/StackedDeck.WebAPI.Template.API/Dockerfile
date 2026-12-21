@@ -1,4 +1,5 @@
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine AS base
+# https://mcr.microsoft.com/en-us/artifact/mar/dotnet/aspnet/tags
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine@sha256:9dd98219c969bce690111b002347724bbcb903c4604ec3bd09b452ed640b816a AS base
 USER root
 WORKDIR /app
 EXPOSE 8080
