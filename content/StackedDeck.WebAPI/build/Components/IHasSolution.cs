@@ -5,6 +5,6 @@ namespace Components;
 
 internal interface IHasSolution : IFalloutBuild
 {
-    [Solution]
+    [Solution(GenerateProjects = true)]
     Solution Solution => TryGetValue(() => Solution);
 }

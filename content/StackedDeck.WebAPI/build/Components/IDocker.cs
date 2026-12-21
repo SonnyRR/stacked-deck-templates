@@ -16,7 +16,7 @@ using static Fallout.Common.Tools.Docker.DockerTasks;
 
 namespace Components;
 
-internal interface IDocker : IHasProjects, IHasGitVersion, IHasGitRepository
+internal interface IDocker : IHasSolution, IHasGitVersion, IHasGitRepository
 {
     const string IMAGE_NAME = "sd-web-api-image";
     const string LATEST_IMAGE_TAG = "latest";
@@ -32,7 +32,7 @@ internal interface IDocker : IHasProjects, IHasGitVersion, IHasGitRepository
     [Parameter("The container registry URL.")]
     string ContainerRegistryUrl => TryGetValue(() => ContainerRegistryUrl);
 
-    AbsolutePath Dockerfile => WebApiProject.Directory / "Dockerfile";
+    AbsolutePath Dockerfile => Solution.StackedDeck_WebAPI_Template_API.Directory / "Dockerfile";
 
     private string LatestImageTag => IMAGE_NAME + IMAGE_TAG_DELIMITER + LATEST_IMAGE_TAG;
     private string SemVerImageTag => IMAGE_NAME + IMAGE_TAG_DELIMITER + SemanticVersion;
@@ -47,7 +47,7 @@ internal interface IDocker : IHasProjects, IHasGitVersion, IHasGitRepository
         .Executes(() =>
         {
             DockerBuild(s => s
-                .SetPath(WebApiProject.Directory)
+                .SetPath(Solution.StackedDeck_WebAPI_Template_API.Directory)
                 .SetFile(Dockerfile)
                 .SetTag(LatestImageTag)
                 .SetProcessLogger((_, msg) => Log.Debug(msg)));

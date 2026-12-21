@@ -11,7 +11,7 @@ using Serilog;
 
 namespace Components;
 
-internal interface IDotNet : IHasProjects, IHasConfiguration, IHasGitVersion, IHasCodeCoverageArtifacts
+internal interface IDotNet : IHasSolution, IHasConfiguration, IHasGitVersion, IHasCodeCoverageArtifacts
 {
     static readonly string[] TEST_TARGET_ARGS = [
         "--coverlet",
@@ -31,7 +31,7 @@ internal interface IDotNet : IHasProjects, IHasConfiguration, IHasGitVersion, IH
         "--no-launch-profile"
     ];
 
-    AbsolutePath PublicationDirectory => WebApiProject.Directory / "publish";
+    AbsolutePath PublicationDirectory => Solution.StackedDeck_WebAPI_Template_API.Directory / "publish";
 
     Target Clean => _ => _
         .Description("Cleans-up the compilation & publication artifacts.")
@@ -86,7 +86,7 @@ internal interface IDotNet : IHasProjects, IHasConfiguration, IHasGitVersion, IH
         .Executes(() =>
         {
             DotNetTasks.DotNetPublish(s => s
-                .SetProject(WebApiProject)
+                .SetProject(Solution.StackedDeck_WebAPI_Template_API)
                 .SetConfiguration(Configuration)
                 .SetOutput(PublicationDirectory)
                 .AddProperty("UseAppHost", false)
@@ -100,7 +100,7 @@ internal interface IDotNet : IHasProjects, IHasConfiguration, IHasGitVersion, IH
         .Executes(() =>
         {
             DotNetTasks.DotNetTest(s => s
-                .SetProjectFile(UnitTestsProject)
+                .SetProjectFile(Solution.tests.StackedDeck_WebAPI_Template_Unit_Tests)
                 .SetConfiguration(Configuration)
                 .EnableNoBuild()
                 .SetResultsDirectory(CoverageDirectory)
@@ -114,7 +114,7 @@ internal interface IDotNet : IHasProjects, IHasConfiguration, IHasGitVersion, IH
         .Executes(() =>
         {
             DotNetTasks.DotNetTest(s => s
-                .SetProjectFile(IntegrationTestsProject)
+                .SetProjectFile(Solution.tests.StackedDeck_WebAPI_Template_Integration_Tests)
                 .SetConfiguration(Configuration)
                 .EnableNoBuild()
                 .SetResultsDirectory(CoverageDirectory)
