@@ -1,3 +1,4 @@
+using System;
 using System.Net;
 using System.Threading.Tasks;
 
@@ -7,6 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Shouldly;
 
 using StackedDeck.WebAPI.Template.Integration.Tests.Fixtures;
+using StackedDeck.WebAPI.Template.Integration.Tests.Utils;
 
 using static StackedDeck.WebAPI.Template.API.Constants;
 
@@ -18,6 +20,9 @@ namespace StackedDeck.WebAPI.Template.Integration.Tests.Configuration;
 /// </summary>
 public class ConfigurationTests
 {
+    private static readonly TimeSpan REFRESH_TIMEOUT = TimeSpan.FromSeconds(5);
+    private static readonly TimeSpan REFRESH_POLL_INTERVAL = TimeSpan.FromMilliseconds(100);
+
     private readonly AzureAppConfigurationFixture azureAppConfigFixture;
     private readonly ApiFixture apiFixture;
 
@@ -46,6 +51,7 @@ public class ConfigurationTests
     [Fact(DisplayName = "Updates dynamically after an HTTP request")]
     public async Task Configuration_UpdatesDynamicallyViaHttpRequest_ReturnsUpdatedValue()
     {
+        // Arrange
         var configurationBefore = apiFixture.ServiceScope.ServiceProvider.GetRequiredService<IConfiguration>();
         configurationBefore["DynamicKey"].ShouldBe("InitialValue");
 
@@ -54,12 +60,22 @@ public class ConfigurationTests
             "UpdatedValue",
             cancellationToken: TestContext.Current.CancellationToken);
 
+        // Wait for the E2E refresh interval to elapse before triggering a refresh via HTTP.
         await Task.Delay(2_000, TestContext.Current.CancellationToken);
+
+        // Act
         var response = await apiFixture.Client.GetAsync($"{Api.Routes.PREFIX}/health", TestContext.Current.CancellationToken);
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
 
         using var newScope = apiFixture.ApiFactory.Services.CreateScope();
         var configurationAfter = newScope.ServiceProvider.GetRequiredService<IConfiguration>();
-        configurationAfter["DynamicKey"].ShouldBe("UpdatedValue");
+
+        // Assert
+        // The refresh middleware runs TryRefreshAsync as a fire-and-forget background task,
+        // so the refreshed value may become visible shortly after the response is returned.
+        await AsyncPolling.WaitForAsync(
+            () => Task.FromResult(configurationAfter["DynamicKey"] == "UpdatedValue"),
+            REFRESH_TIMEOUT,
+            REFRESH_POLL_INTERVAL);
     }
 }

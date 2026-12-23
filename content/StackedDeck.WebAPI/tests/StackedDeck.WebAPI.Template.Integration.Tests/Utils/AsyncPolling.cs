@@ -9,15 +9,19 @@ namespace StackedDeck.WebAPI.Template.Integration.Tests.Utils;
 internal static class AsyncPolling
 {
     /// <summary>
-    /// Polls <paramref name="condition"/> every second until it returns <c>true</c> or <paramref name="timeout"/> elapses.
+    /// Polls <paramref name="condition"/> until it returns <c>true</c> or <paramref name="timeout"/> elapses.
     /// A final evaluation is attempted at the deadline boundary before throwing.
     /// </summary>
     /// <param name="condition">The async predicate to evaluate.</param>
     /// <param name="timeout">The maximum time to wait before throwing <see cref="TimeoutException"/>.</param>
+    /// <param name="pollInterval">The delay between evaluations; defaults to one second.</param>
     /// <exception cref="TimeoutException">Thrown when the condition is not satisfied within the given timeout.</exception>
-    public static async Task WaitForAsync(Func<Task<bool>> condition, TimeSpan timeout)
+    public static async Task WaitForAsync(
+        Func<Task<bool>> condition,
+        TimeSpan timeout,
+        TimeSpan? pollInterval = null)
     {
-        var pollInterval = TimeSpan.FromSeconds(1);
+        var interval = pollInterval ?? TimeSpan.FromSeconds(1);
         var deadline = DateTime.UtcNow + timeout;
         Exception lastException = null;
 
@@ -35,7 +39,7 @@ internal static class AsyncPolling
                 lastException = ex;
             }
 
-            await Task.Delay(pollInterval, TestContext.Current.CancellationToken);
+            await Task.Delay(interval, TestContext.Current.CancellationToken);
         }
 
         try

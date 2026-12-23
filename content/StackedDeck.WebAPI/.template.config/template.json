@@ -294,7 +294,6 @@
           "exclude": [
             "src/StackedDeck.WebAPI.Template.API/Configuration/OpenTelemetryOptions.cs",
             "tests/StackedDeck.WebAPI.Template.Integration.Tests/Telemetry/TracingTests.cs",
-            "tests/StackedDeck.WebAPI.Template.Integration.Tests/Utils/AsyncPolling.cs",
             "tests/StackedDeck.WebAPI.Template.Integration.Tests/Utils/ConcurrentItemCollection.cs"
           ]
         },
