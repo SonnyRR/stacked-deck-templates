@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <PackageId>StackedDeck.Project.Templates</PackageId>
-    <PackageVersion>1.1.6</PackageVersion>
+    <PackageVersion>1.1.7</PackageVersion>
     <Title>Stacked Deck Project Templates</Title>
     <Authors>Vasil Kotsev</Authors>
     <Description>.NET Project templates, composed to give you advantage akin to a "stacked card deck".</Description>
@@ -19,19 +19,11 @@
     <ContentTargetFolders>content</ContentTargetFolders>
     <NoWarn>$(NoWarn);NU5128</NoWarn>
     <NoDefaultExcludes>true</NoDefaultExcludes>
-    <PackageReleaseNotes>🚀 Improvements
-- Pin ASP.NET base image to an immutable digest (24feba1)
-- Use source-generated project properties in FALLOUT build (b45f875)
-- Rename test directory to tests to align with solution folder (499eca1)
-- Surface repository-wide config and docs as solution items in WebAPI template (5f7e3e3)
+    <PackageReleaseNotes>🐛 Fixes
+- Eliminate race condition in dynamic Azure App Configuration refresh integration test by polling for the updated value (69bce2b)
 
-🔧 Chores
-- Bump 3rd party NuGet dependencies, incl. Scalar.AspNetCore v3.6.0, Microsoft.Extensions.* v11.0.1, OpenTelemetry v1.22.0, Serilog v4.4.2, SonarAnalyzer.CSharp v10.38, and more (8c1f459, fc18605, 3ff6f5d, 368233d)
-- Bump grafana/otel-lgtm image to v0.44.0, pin its tag and enable Dependabot compose updates (e08b52e, 1f4bed3, dd1c037)
-- Enable Dependabot updates for GitHub Actions (25d9288)
-
-🤖 Development Tools
-- Introduce template authoring and validation skills (2530fc0, 481f95c)</PackageReleaseNotes>
+🚀 Improvements
+- Allow a configurable poll interval in AsyncPolling and include it across WebAPI template variants (69bce2b)</PackageReleaseNotes>
   </PropertyGroup>
 
   <PropertyGroup>
