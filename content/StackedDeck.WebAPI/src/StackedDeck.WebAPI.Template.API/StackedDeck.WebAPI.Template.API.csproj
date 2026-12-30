@@ -10,10 +10,10 @@
 
   <ItemGroup>
     <!--#if (UseControllers)-->
-    <PackageReference Include="Asp.Versioning.Mvc" Version="10.2.1" />
+    <PackageReference Include="Asp.Versioning.Mvc" Version="10.2.2" />
     <!--#endif-->
     <!--#if (UseMinimalApis)-->
-    <PackageReference Include="Asp.Versioning.Http" Version="10.2.3" />
+    <PackageReference Include="Asp.Versioning.Http" Version="10.2.4" />
     <!--#endif-->
     <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Version="10.2.1" />
     <PackageReference Include="Asp.Versioning.OpenApi" Version="10.2.3" />
